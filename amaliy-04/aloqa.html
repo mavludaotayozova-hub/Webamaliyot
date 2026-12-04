@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tur band qilish — Xorazm Sayohat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="yuqori">
+  <header class="sayt-sarlavha">
+    <nav class="konteyner navigatsiya" aria-label="Asosiy menyu">
+      <a class="brend" href="index.html">Xorazm <span>Sayohat</span></a>
+      <button class="mobil-tugma" id="mobil-tugma" type="button" aria-expanded="false" aria-label="Menyuni ochish">&#9776;</button>
+      <div class="nav-ong">
+        <ul class="menyu-royxat" id="menyu-royxat">
+          <li><a href="index.html">Bosh sahifa</a></li>
+          <li><a href="katalog.html">Turlar katalogi</a></li>
+          <li><a class="faol" href="aloqa.html">Band qilish</a></li>
+        </ul>
+        <span class="asbob-tugma" aria-label="Sevimli turlar soni">★ <span id="sevimli-soni">0</span></span>
+        <button class="asbob-tugma" id="mavzu-tugma" type="button">☾ Tungi</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Sayohatni onlayn band qilish</h1>
+    <p>Formani to‘ldiring — barcha maydonlar JavaScript yordamida tekshiriladi.</p>
+  </section>
+
+  <main class="konteyner">
+    <section class="bolim">
+      <h2 class="bolim-sarlavha">Band qilish arizasi</h2>
+      <div class="forma-quti">
+        <div class="muvaffaqiyat-xabar" id="forma-muvaffaqiyat" role="status"></div>
+
+        <form class="buyurtma-forma" id="band-qilish-forma" method="post" novalidate>
+          <div class="maydon-guruh">
+            <label for="ism">Ism va familiyangiz *</label>
+            <input type="text" id="ism" name="ism" placeholder="Masalan: Otayazova Mavluda">
+            <span class="xato-matn" id="xato-ism"></span>
+          </div>
+
+          <div class="maydon-guruh">
+            <label for="email">Elektron pochta *</label>
+            <input type="email" id="email" name="email" placeholder="namuna@mail.uz">
+            <span class="xato-matn" id="xato-email"></span>
+          </div>
+
+          <div class="maydon-guruh">
+            <label for="telefon">Telefon raqami (+998XXXXXXXXX) *</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="+998901234567">
+            <span class="xato-matn" id="xato-telefon"></span>
+          </div>
+
+          <div class="maydon-guruh">
+            <label for="yonalish">Tur yo‘nalishi</label>
+            <select id="yonalish" name="yonalish">
+              <option value="Xiva — Ichan Qal'a">Xiva — Ichan Qal’a</option>
+              <option value="Samarqand klassik turi">Samarqand klassik turi</option>
+              <option value="Buxoro — Sharq durdonasi">Buxoro — Sharq durdonasi</option>
+              <option value="Chimyon va Amirsoy tog'lari">Chimyon va Amirsoy tog‘lari</option>
+              <option value="Orol dengizi ekspeditsiyasi">Orol dengizi ekspeditsiyasi</option>
+            </select>
+          </div>
+
+          <div class="maydon-guruh">
+            <label for="sana">Safar boshlanish sanasi *</label>
+            <input type="date" id="sana" name="sana">
+            <span class="xato-matn" id="xato-sana"></span>
+          </div>
+
+          <div class="maydon-guruh">
+            <label for="izoh">Qo‘shimcha istak va izoh (kamida 10 belgi) *</label>
+            <textarea id="izoh" name="izoh" rows="4" placeholder="Masalan: 2 kishi uchun joy kerak, gid o‘zbek tilida bo‘lsin..."></textarea>
+            <span class="xato-matn" id="xato-izoh"></span>
+          </div>
+
+          <button class="tugma" type="submit">Arizani yuborish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sayt-footer">
+    <div class="konteyner">
+      <div class="footer-ustunlar">
+        <div class="footer-ustun">
+          <h3>Xorazm Sayohat</h3>
+          <p>O‘zbekiston bo‘ylab ichki va madaniy turizm agentligi.</p>
+        </div>
+        <div class="footer-ustun">
+          <h3>Sahifalar</h3>
+          <p><a href="index.html">Bosh sahifa</a></p>
+          <p><a href="katalog.html">Turlar katalogi</a></p>
+          <p><a href="aloqa.html">Band qilish</a></p>
+        </div>
+        <div class="footer-ustun">
+          <h3>Aloqa</h3>
+          <p>Urganch shahri, Al-Xorazmiy ko‘chasi, 14-uy</p>
+          <p>Telefon: +998 90 432 10 24</p>
+        </div>
+      </div>
+      <p class="mualliflik">&copy; 2026 Xorazm Sayohat · Otayazova Mavluda (943-24 guruh)</p>
+    </div>
+  </footer>
+
+  <a class="yuqoriga-tugma" href="#yuqori" aria-label="Sahifa boshiga qaytish">&#8593;</a>
+
+  <script src="js/ui.js"></script>
+</body>
+</html>
