@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#1e293b"/>
+  <rect y="265" width="600" height="95" fill="#0f4c5c"/>
+  <polygon points="292,50 308,50 322,265 278,265" fill="#e2e8f0"/>
+  <circle cx="300" cy="145" r="24" fill="#38bdf8"/>
+  <rect x="110" y="165" width="75" height="100" fill="#475569"/>
+  <rect x="415" y="145" width="85" height="120" fill="#475569"/>
+  <text x="300" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">TOSHKENT SHAHRI</text>
+</svg>

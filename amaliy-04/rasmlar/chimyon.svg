@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <defs>
+    <linearGradient id="skyChim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0077b6"/>
+      <stop offset="70%" stop-color="#90e0ef"/>
+      <stop offset="100%" stop-color="#caf0f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#skyChim)"/>
+  <circle cx="110" cy="80" r="32" fill="#ffd166"/>
+  <polygon points="40,285 210,105 370,285" fill="#457b9d"/>
+  <polygon points="165,152 210,105 255,152 232,165 210,145 188,165" fill="#ffffff"/>
+  <polygon points="240,285 415,85 585,285" fill="#1d3557"/>
+  <polygon points="365,142 415,85 465,142 440,158 415,135 390,158" fill="#ffffff"/>
+  <rect x="0" y="280" width="600" height="80" fill="#2a9d8f"/>
+  <text x="300" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">CHIMYON TOG'LARI</text>
+</svg>

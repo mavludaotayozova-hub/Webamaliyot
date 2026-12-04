@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#c89b6e"/>
+  <rect width="600" height="190" fill="#0077b6"/>
+  <rect y="190" width="600" height="70" fill="#00b4d8"/>
+  <path d="M180 240 L420 240 L390 275 L210 275 Z" fill="#6c584c"/>
+  <rect x="260" y="200" width="80" height="40" fill="#a98467"/>
+  <text x="300" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">OROL DENGIZI — MO'YNOQ</text>
+</svg>
