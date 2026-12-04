@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turlar katalogi — Xorazm Sayohat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="yuqori">
+  <header class="sayt-sarlavha">
+    <nav class="konteyner navigatsiya" aria-label="Asosiy menyu">
+      <a class="brend" href="index.html">Xorazm <span>Sayohat</span></a>
+      <button class="mobil-tugma" id="mobil-tugma" type="button" aria-expanded="false" aria-label="Menyuni ochish">&#9776;</button>
+      <div class="nav-ong">
+        <ul class="menyu-royxat" id="menyu-royxat">
+          <li><a href="index.html">Bosh sahifa</a></li>
+          <li><a class="faol" href="katalog.html">Turlar katalogi</a></li>
+          <li><a href="aloqa.html">Band qilish</a></li>
+        </ul>
+        <span class="asbob-tugma" aria-label="Sevimli turlar soni">★ <span id="sevimli-soni">0</span></span>
+        <button class="asbob-tugma" id="mavzu-tugma" type="button">☾ Tungi</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Turistik yo‘nalishlar katalogi</h1>
+    <p>O‘zingizga mos sayohatni nom bo‘yicha qidiring, kategoriya bo‘yicha filtrlang va narx bo‘yicha saralang.</p>
+  </section>
+
+  <main class="konteyner">
+    <section class="bolim">
+      <h2 class="bolim-sarlavha">Katalog statistikasi</h2>
+      <div class="statistika-qator">
+        <div class="stat-karta">
+          <span class="stat-yorliq">Jami turlar soni</span>
+          <span class="stat-qiymat" id="stat-jami">—</span>
+        </div>
+        <div class="stat-karta">
+          <span class="stat-yorliq">O‘rtacha tur narxi</span>
+          <span class="stat-qiymat" id="stat-ortacha">—</span>
+        </div>
+        <div class="stat-karta">
+          <span class="stat-yorliq">Eng qimmat tur</span>
+          <span class="stat-qiymat" id="stat-eng-qimmat">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolim">
+      <h2 class="bolim-sarlavha">Barcha turlar</h2>
+      <div class="boshqaruv-panel">
+        <div class="boshqaruv-maydon">
+          <label for="qidiruv">Nom bo‘yicha qidiruv</label>
+          <input type="search" id="qidiruv" placeholder="Masalan: Xiva, Samarqand...">
+        </div>
+        <div class="boshqaruv-maydon">
+          <label for="kategoriya-filtr">Kategoriya</label>
+          <select id="kategoriya-filtr">
+            <option value="barchasi">Barcha kategoriyalar</option>
+          </select>
+        </div>
+        <div class="boshqaruv-maydon">
+          <label for="saralash">Saralash</label>
+          <select id="saralash">
+            <option value="standart">Standart tartib</option>
+            <option value="narx-osish">Narx: arzondan qimmatga</option>
+            <option value="narx-kamayish">Narx: qimmatdan arzonga</option>
+            <option value="nom-az">Nom: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="natija-holati" id="topilgan-soni">Ko‘rsatilmoqda: 0 ta tur</p>
+      <div class="kartalar-qatori" id="turlar-konteyner"></div>
+    </section>
+  </main>
+
+  <div class="modal-fon" id="tur-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-nomi">
+    <div class="modal-quti">
+      <button class="modal-yopish" id="modal-yopish" type="button" aria-label="Yopish">&times;</button>
+      <img id="modal-rasm" src="" alt="">
+      <h2 id="modal-nomi"></h2>
+      <p id="modal-davomiylik"></p>
+      <p class="narx" id="modal-narx"></p>
+      <p id="modal-holat"></p>
+      <p id="modal-tavsif"></p>
+      <div class="teglar-qatori" id="modal-teglar"></div>
+    </div>
+  </div>
+
+  <footer class="sayt-footer">
+    <div class="konteyner">
+      <div class="footer-ustunlar">
+        <div class="footer-ustun">
+          <h3>Xorazm Sayohat</h3>
+          <p>O‘zbekiston bo‘ylab ichki va madaniy turizm agentligi.</p>
+        </div>
+        <div class="footer-ustun">
+          <h3>Sahifalar</h3>
+          <p><a href="index.html">Bosh sahifa</a></p>
+          <p><a href="katalog.html">Turlar katalogi</a></p>
+          <p><a href="aloqa.html">Band qilish</a></p>
+        </div>
+        <div class="footer-ustun">
+          <h3>Aloqa</h3>
+          <p>Urganch shahri, Al-Xorazmiy ko‘chasi, 14-uy</p>
+          <p>Telefon: +998 90 432 10 24</p>
+        </div>
+      </div>
+      <p class="mualliflik">&copy; 2026 Xorazm Sayohat · Otayazova Mavluda (943-24 guruh)</p>
+    </div>
+  </footer>
+
+  <a class="yuqoriga-tugma" href="#yuqori" aria-label="Sahifa boshiga qaytish">&#8593;</a>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>
