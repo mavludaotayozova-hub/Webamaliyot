@@ -1,82 +1,40 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xorazm Sayohat — O‘zbekiston bo‘ylab turlar</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silk Road Wonders: Uzbekistan</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body id="yuqori">
-  <header class="sayt-sarlavha">
-    <nav class="konteyner navigatsiya" aria-label="Asosiy menyu">
-      <a class="brend" href="index.html">Xorazm <span>Sayohat</span></a>
-      <button class="mobil-tugma" id="mobil-tugma" type="button" aria-expanded="false" aria-label="Menyuni ochish">&#9776;</button>
-      <div class="nav-ong">
-        <ul class="menyu-royxat" id="menyu-royxat">
-          <li><a class="faol" href="index.html">Bosh sahifa</a></li>
-          <li><a href="katalog.html">Turlar katalogi</a></li>
-          <li><a href="aloqa.html">Band qilish</a></li>
-        </ul>
-        <span class="asbob-tugma" aria-label="Sevimli turlar soni">★ <span id="sevimli-soni">0</span></span>
-        <button class="asbob-tugma" id="mavzu-tugma" type="button">☾ Tungi</button>
-      </div>
-    </nav>
-  </header>
-
+<body>
+<header class="header">
+  <a class="brand" href="index.html">✦ Silk Road Wonders</a>
+  <nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="katalog.html">Katalog</a>
+    <a href="aloqa.html">Aloqa</a>
+  </nav>
+  <button id="tungi" class="tungi-btn" aria-label="Tungi rejim">🌙</button>
+</header>
+<main>
   <section class="hero">
-    <h1>O‘zbekistonning qadimiy va go‘zal maskanlari bo‘ylab sayohat</h1>
-    <p>10 ta saralangan turistik dastur, qulay qidiruv va onlayn band qilish imkoniyati.</p>
-    <a class="tugma" href="katalog.html">Katalogni ko‘rish</a>
+    <h1>Buyuk Ipak yo'li shaharlari</h1>
+    <p>Samarqand, Buxoro va Xivaning mashhur yodgorliklari bilan tanishing.</p>
+    <a class="btn" href="katalog.html">Katalogni ko'rish</a>
   </section>
-
-  <main class="konteyner">
-    <section class="bolim">
-      <h2 class="bolim-sarlavha">Nima uchun Xorazm Sayohat?</h2>
-      <div class="kartalar-qatori">
-        <article class="karta">
-          <img src="rasmlar/xiva.svg" alt="Xiva Ichan Qal'a manzarasi">
-          <h3>Tarixiy shaharlar</h3>
-          <p>Xiva, Samarqand, Buxoro va Shahrisabz bo‘ylab tajribali gidlar hamrohligida ekskursiyalar.</p>
-        </article>
-        <article class="karta">
-          <img src="rasmlar/chimyon.svg" alt="Chimyon tog'lari manzarasi">
-          <h3>Tabiat va ekoturizm</h3>
-          <p>Chimyon tog‘lari va Zomin milliy bog‘ida oilaviy dam olish hamda piyoda sayrlar.</p>
-        </article>
-        <article class="karta">
-          <img src="rasmlar/orol.svg" alt="Orol dengizi ekspeditsiyasi">
-          <h3>Ekspeditsiyalar</h3>
-          <p>Ayozqal’a cho‘l qal’alari va Orol dengizi — Mo‘ynoq bo‘ylab unutilmas safarlar.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="sayt-footer">
-    <div class="konteyner">
-      <div class="footer-ustunlar">
-        <div class="footer-ustun">
-          <h3>Xorazm Sayohat</h3>
-          <p>O‘zbekiston bo‘ylab ichki va madaniy turizm agentligi.</p>
-        </div>
-        <div class="footer-ustun">
-          <h3>Sahifalar</h3>
-          <p><a href="index.html">Bosh sahifa</a></p>
-          <p><a href="katalog.html">Turlar katalogi</a></p>
-          <p><a href="aloqa.html">Band qilish</a></p>
-        </div>
-        <div class="footer-ustun">
-          <h3>Aloqa</h3>
-          <p>Urganch shahri, Al-Xorazmiy ko‘chasi, 14-uy</p>
-          <p>Telefon: +998 90 432 10 24</p>
-        </div>
-      </div>
-      <p class="mualliflik">&copy; 2026 Xorazm Sayohat · Otayazova Mavluda (943-24 guruh)</p>
+  <section class="sahifa">
+    <h2>Uchta qadimiy shahar</h2>
+    <div class="kartalar">
+      <article class="karta"><img src="images/samarkand1.jpg" alt="Samarqand">
+        <div class="karta-ichi"><h3>Samarqand</h3><p class="kul">Amir Temur poytaxti, Registon maydoni.</p></div></article>
+      <article class="karta"><img src="images/bukhara1.jpg" alt="Buxoro">
+        <div class="karta-ichi"><h3>Buxoro</h3><p class="kul">Kalon minorasi va yuzlab tarixiy bino.</p></div></article>
+      <article class="karta"><img src="images/khiva1.jpg" alt="Xiva">
+        <div class="karta-ichi"><h3>Xiva</h3><p class="kul">Devor bilan o'ralgan Ichan Qal'a.</p></div></article>
     </div>
-  </footer>
-
-  <a class="yuqoriga-tugma" href="#yuqori" aria-label="Sahifa boshiga qaytish">&#8593;</a>
-
-  <script src="js/ui.js"></script>
+  </section>
+</main>
+<footer class="footer">© 2026 Silk Road Wonders. Talabalik loyihasi.</footer>
+<script src="js/ui.js"></script>
 </body>
 </html>

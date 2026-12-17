@@ -1,25 +1,30 @@
-# 4-amaliy ish — Xorazm Sayohat (JavaScript, DOM va interaktiv komponentlar)
+# 4-amaliy ish: Silk Road Wonders (JavaScript bilan jonlantirish)
 
-**Talaba:** Otayazova Mavluda Xurmat qizi
-**Guruh:** 943-24
-**Loyiha mavzusi:** Turistik veb-sayt («Xorazm Sayohat» — O‘zbekiston bo‘ylab turistik turlar)
+**Loyiha mavzusi:** Samarqand, Buxoro va Xivaning tarixiy yodgorliklari katalogi.
 
-## Qo‘shilgan imkoniyatlar
-- **A qism (Ma’lumotlar):** `js/data.js` faylida 10 ta turistik yo‘nalish obyekti (`id`, `nomi`, `kategoriya`, `narx`, `mavjud`, `davomiylik`, `rasm`, `teglar`, `tavsif`). Statistika bloki (jami turlar, o‘rtacha narx, eng qimmat tur).
-- **B qism (DOM):** `katalog.html` sahifasida kartalarni `createElement` va `textContent` orqali dinamik yaratish; nom bo‘yicha jonli qidiruv (`input`), kategoriya filtri (`change`), narx va nom bo‘yicha saralash (`change`), «Hech narsa topilmadi» holati va natijalar soni.
-- **C qism (Interaktiv UI komponentlar):**
-  - Modal oyna (`×`, fon ustiga bosish va `Escape` bilan yopish)
-  - Event delegation (`#turlar-konteyner` ga bitta `click` tinglovchi, `e.target.closest()`)
-  - Forma tekshiruvi (`aloqa.html`, `preventDefault()`, har bir maydon ostida xato matni, muvaffaqiyat xabari va `reset()`)
-  - Tungi rejim (`localStorage` da saqlanadi)
-  - «Sevimlilar» hisoblagichi (`localStorage` da saqlanadi)
-  - Mobil menyu (hamburger tugma)
+## Fayllar
+| Fayl | Nima qiladi |
+| --- | --- |
+| `index.html` | Bosh sahifa |
+| `katalog.html` | Yodgorliklar katalogi (kartalar JavaScript bilan yaratiladi) |
+| `aloqa.html` | Tekshiriladigan aloqa formasi |
+| `css/style.css` | Dizayn (kun va tungi rejim) |
+| `js/data.js` | 12 ta yodgorlik obyektidan iborat massiv |
+| `js/katalog.js` | Chiqarish, qidiruv, filtr, saralash, statistika |
+| `js/ui.js` | Tungi rejim, modal oyna, forma tekshiruvi |
+| `images/` | Rasmlar |
 
-## Ishlatilgan massiv metodlari
-| Metod | Fayl | Vazifasi |
-|-------|------|----------|
-| `reduce` | `js/katalog.js` | O‘rtacha narx va eng katta narxni hisoblash |
-| `find` | `js/katalog.js`, `js/ui.js` | Eng qimmat turni hamda modal/sevimli uchun tanlangan turni `id` bo‘yicha topish |
-| `map` | `js/katalog.js` | Turlar massividan kategoriyalar ro‘yxatini olish |
-| `filter` | `js/katalog.js`, `js/ui.js` | Qidiruv, kategoriya filtri, noyob kategoriyalar va sevimlilardan o‘chirish |
-| `sort` | `js/katalog.js` | Narx bo‘yicha o‘sish/kamayish va nom bo‘yicha alifbo tartibida saralash |
+## Qo'shilgan imkoniyatlar
+- A qism: 12 ta obyekt (har birida 8 ta xususiyat, `teglar` massiv), statistika bloki
+- B qism: kartalar `createElement` bilan, qidiruv, shahar filtri, saralash (birgalikda ishlaydi), "Hech narsa topilmadi", sanagich
+- C qism: "Batafsil" modal oynasi (×, fon va Escape bilan yopiladi), event delegation, forma tekshiruvi, tungi rejim (`localStorage`)
+
+## Massiv metodlari qayerda
+| Metod | Fayl va maqsad |
+| --- | --- |
+| `map` | `katalog.js`: shahar nomlarini ajratib select to'ldirish |
+| `filter` | `katalog.js`, `yangila()`: qidiruv va shahar bo'yicha tanlash |
+| `reduce` | `katalog.js`: o'rtacha asr va eng qadimiy yodgorlik |
+| `sort` | `katalog.js`, `yangila()`: asr va nom bo'yicha saralash |
+| `find` | `katalog.js`: tugmadagi `id` bo'yicha yodgorlikni topish |
+| `forEach` | `katalog.js`, `chiqar()`: kartalarni yaratish |

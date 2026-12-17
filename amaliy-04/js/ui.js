@@ -1,221 +1,107 @@
-// js/ui.js — Modal, event delegation, forma tekshiruvi, tungi rejim, sevimlilar va mobil menyu
-(function () {
-  const SEVIMLILAR_KALIT = "xorazm_sayohat_sevimlilar";
-  const MAVZU_KALIT = "xorazm_sayohat_tungi_rejim";
+// js/ui.js — barcha sahifalarda ishlaydigan komponentlar:
+// 1) tungi rejim, 2) modal oyna, 3) forma tekshiruvi
 
-  // 1. Sevimlilar (localStorage)
-  function sevimlilarniOlish() {
-    try {
-      const saqlangan = localStorage.getItem(SEVIMLILAR_KALIT);
-      return saqlangan ? JSON.parse(saqlangan) : [];
-    } catch {
-      return [];
-    }
+/* ---------- 1. Tungi rejim (tanlov komponent, localStorage) ---------- */
+const tungiTugma = document.getElementById("tungi");
+
+function rejimniYangila() {
+  const tungi = document.body.classList.contains("tungi");
+  tungiTugma.textContent = tungi ? "☀️" : "🌙";
+  try {
+    localStorage.setItem("rejim", tungi ? "tungi" : "kun"); // tanlovni eslab qolamiz
+  } catch (e) {} // brauzer saqlashga ruxsat bermasa, sayt baribir ishlayveradi
+}
+
+// Sahifa ochilganda oldingi tanlovni o'qiymiz
+try {
+  if (localStorage.getItem("rejim") === "tungi") {
+    document.body.classList.add("tungi");
   }
+} catch (e) {}
+tungiTugma.addEventListener("click", () => {
+  document.body.classList.toggle("tungi"); // class bor bo'lsa olib tashlaydi, yo'q bo'lsa qo'shadi
+  rejimniYangila();
+});
+rejimniYangila();
 
-  function sevimlilarniSaqlash(royxat) {
-    localStorage.setItem(SEVIMLILAR_KALIT, JSON.stringify(royxat));
-    sevimliHisoblagichniYangila();
-  }
+/* ---------- 2. Modal oyna (faqat katalog sahifasida bor) ---------- */
+const modal = document.getElementById("modal");
 
-  function sevimliHisoblagichniYangila() {
-    const hisoblagich = document.querySelector("#sevimli-soni");
-    if (hisoblagich) {
-      hisoblagich.textContent = String(sevimlilarniOlish().length);
-    }
-  }
+function modalOchish(m) {
+  // Matnlar textContent bilan qo'yiladi (innerHTML emas, XSS dan himoya)
+  document.getElementById("m-rasm").src = m.rasm;
+  document.getElementById("m-rasm").alt = m.nomi;
+  document.getElementById("m-nomi").textContent = m.nomi;
+  document.getElementById("m-shahar").textContent = m.shahar + ", " + m.asr + "-asr";
+  document.getElementById("m-tavsif").textContent = m.tavsif;
+  document.getElementById("m-teglar").textContent = "Teglar: " + m.teglar.join(", ");
+  modal.hidden = false;
+}
 
-  window.sevimlilarniOlish = sevimlilarniOlish;
+function modalYopish() {
+  modal.hidden = true;
+}
 
-  // 2. Tungi rejim (localStorage)
-  const mavzuTugma = document.querySelector("#mavzu-tugma");
-  if (localStorage.getItem(MAVZU_KALIT) === "ha") {
-    document.body.classList.add("tungi-rejim");
-  }
+if (modal) {
+  // Yopish: × tugmasi
+  document.getElementById("yopish").addEventListener("click", modalYopish);
+  // Yopish: fon ustiga bosish (oq quti ichiga emas, aynan qora fonga)
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modalYopish();
+  });
+  // Yopish: Escape tugmasi
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") modalYopish();
+  });
+}
 
-  function mavzuMatniniYangila() {
-    if (!mavzuTugma) return;
-    const tungi = document.body.classList.contains("tungi-rejim");
-    mavzuTugma.textContent = tungi ? "☀ Kunduzgi" : "☾ Tungi";
-  }
+/* ---------- 3. Forma tekshiruvi (aloqa.html) ---------- */
+const forma = document.getElementById("aloqa-forma");
 
-  if (mavzuTugma) {
-    mavzuMatniniYangila();
-    mavzuTugma.addEventListener("click", () => {
-      document.body.classList.toggle("tungi-rejim");
-      const tungi = document.body.classList.contains("tungi-rejim");
-      localStorage.setItem(MAVZU_KALIT, tungi ? "ha" : "yoq");
-      mavzuMatniniYangila();
-    });
-  }
+// Maydon ostiga xato matnini yozadi. Xato yo'q bo'lsa true qaytaradi.
+function xatoYoz(maydon, matn) {
+  document.getElementById(maydon + "-xato").textContent = matn;
+  return matn === "";
+}
 
-  // 3. Mobil menyu (hamburger tugma)
-  const mobilTugma = document.querySelector("#mobil-tugma");
-  const menyuRoyxat = document.querySelector("#menyu-royxat");
-  if (mobilTugma && menyuRoyxat) {
-    mobilTugma.addEventListener("click", () => {
-      const ochiq = menyuRoyxat.classList.toggle("ochiq");
-      mobilTugma.setAttribute("aria-expanded", String(ochiq));
-    });
-  }
+if (forma) {
+  forma.addEventListener("submit", e => {
+    e.preventDefault(); // sahifa yangilanib ketishini to'xtatamiz
 
-  // 4. Modal oyna va Event Delegation (katalog.html)
-  const konteyner = document.querySelector("#turlar-konteyner");
-  const modalFon = document.querySelector("#tur-modal");
-  const modalYopish = document.querySelector("#modal-yopish");
+    const ism = document.getElementById("ism").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const telefon = document.getElementById("telefon").value.trim();
+    const xabar = document.getElementById("xabar").value.trim();
 
-  function modalniOch(tur) {
-    if (!modalFon) return;
-    document.querySelector("#modal-rasm").src = tur.rasm;
-    document.querySelector("#modal-rasm").alt = tur.nomi + " rasmi";
-    document.querySelector("#modal-nomi").textContent = tur.nomi;
-    document.querySelector("#modal-davomiylik").textContent = "Davomiyligi: " + tur.davomiylik;
-    document.querySelector("#modal-narx").textContent =
-      "Narxi: " + tur.narx.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
-    document.querySelector("#modal-holat").textContent = tur.mavjud
-      ? "Holati: Hozirda bo‘sh joylar mavjud"
-      : "Holati: Joriy guruh to‘lgan";
-    document.querySelector("#modal-tavsif").textContent = tur.tavsif;
+    let ismXato = "";
+    if (ism === "") ismXato = "Ismni kiriting";
+    else if (ism.length < 2) ismXato = "Ism kamida 2 ta harfdan iborat bo'lsin";
 
-    const teglarQuti = document.querySelector("#modal-teglar");
-    teglarQuti.textContent = "";
-    tur.teglar.forEach((teg) => {
-      const span = document.createElement("span");
-      span.className = "teg";
-      span.textContent = "#" + teg;
-      teglarQuti.append(span);
-    });
+    let emailXato = "";
+    if (email === "") emailXato = "Emailni kiriting";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) emailXato = "Email noto'g'ri (masalan: ali@mail.com)";
 
-    modalFon.classList.add("ochiq");
-    modalFon.setAttribute("aria-hidden", "false");
-  }
+    let telXato = "";
+    if (telefon === "") telXato = "Telefonni kiriting";
+    else if (!/^\+998\d{9}$/.test(telefon)) telXato = "Format: +998901234567";
 
-  function modalniYop() {
-    if (!modalFon) return;
-    modalFon.classList.remove("ochiq");
-    modalFon.setAttribute("aria-hidden", "true");
-  }
+    let xabarXato = "";
+    if (xabar === "") xabarXato = "Xabarni yozing";
+    else if (xabar.length < 10) xabarXato = "Xabar kamida 10 ta belgidan iborat bo'lsin";
+    else if (xabar.length > 300) xabarXato = "Xabar 300 ta belgidan oshmasin";
 
-  if (konteyner && typeof turlar !== "undefined") {
-    // Event delegation: bitta tinglovchi ota konteynerda
-    konteyner.addEventListener("click", (e) => {
-      const karta = e.target.closest(".karta");
-      if (!karta) return;
+    // Har to'rtta maydon uchun xatoni ko'rsatamiz
+    const a = xatoYoz("ism", ismXato);
+    const b = xatoYoz("email", emailXato);
+    const c = xatoYoz("telefon", telXato);
+    const d = xatoYoz("xabar", xabarXato);
 
-      const id = Number(karta.dataset.id);
-      const tanlanganTur = turlar.find((tur) => tur.id === id);
-      if (!tanlanganTur) return;
-
-      if (e.target.closest(".batafsil-tugma")) {
-        modalniOch(tanlanganTur);
-      } else if (e.target.closest(".sevimli-tugma")) {
-        let sevimlilar = sevimlilarniOlish();
-        if (sevimlilar.includes(id)) {
-          sevimlilar = sevimlilar.filter((item) => item !== id);
-        } else {
-          sevimlilar.push(id);
-        }
-        sevimlilarniSaqlash(sevimlilar);
-        if (window.katalogniYangila) {
-          window.katalogniYangila();
-        }
-      }
-    });
-  }
-
-  if (modalYopish) {
-    modalYopish.addEventListener("click", modalniYop);
-  }
-
-  if (modalFon) {
-    modalFon.addEventListener("click", (e) => {
-      if (e.target === modalFon) {
-        modalniYop();
-      }
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modalFon && modalFon.classList.contains("ochiq")) {
-      modalniYop();
+    const ok = document.getElementById("muvaffaqiyat");
+    if (a && b && c && d) {
+      ok.hidden = false;   // muvaffaqiyat xabari
+      forma.reset();       // forma tozalanadi
+    } else {
+      ok.hidden = true;
     }
   });
-
-  // 5. Forma tekshiruvi (aloqa.html)
-  const forma = document.querySelector("#band-qilish-forma");
-  if (forma) {
-    const muvaffaqiyatEl = document.querySelector("#forma-muvaffaqiyat");
-
-    function xatoKorsat(maydonId, matn) {
-      const maydon = document.querySelector("#" + maydonId);
-      const xatoEl = document.querySelector("#xato-" + maydonId);
-      if (xatoEl) xatoEl.textContent = matn;
-      if (maydon) {
-        if (matn) {
-          maydon.classList.add("maydon-xato");
-        } else {
-          maydon.classList.remove("maydon-xato");
-        }
-      }
-    }
-
-    forma.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let togri = true;
-
-      const ism = document.querySelector("#ism").value.trim();
-      const email = document.querySelector("#email").value.trim();
-      const telefon = document.querySelector("#telefon").value.trim();
-      const sana = document.querySelector("#sana").value.trim();
-      const izoh = document.querySelector("#izoh").value.trim();
-
-      if (ism.length < 3) {
-        xatoKorsat("ism", "Ism va familiya kamida 3 ta belgidan iborat bo‘lishi kerak.");
-        togri = false;
-      } else {
-        xatoKorsat("ism", "");
-      }
-
-      const emailAndoza = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailAndoza.test(email)) {
-        xatoKorsat("email", "To‘g‘ri elektron pochta manzilini kiriting (masalan: ism@mail.uz).");
-        togri = false;
-      } else {
-        xatoKorsat("email", "");
-      }
-
-      const telefonAndoza = /^\+998[0-9]{9}$/;
-      if (!telefonAndoza.test(telefon)) {
-        xatoKorsat("telefon", "Telefon raqami +998XXXXXXXXX ko‘rinishida bo‘lishi shart.");
-        togri = false;
-      } else {
-        xatoKorsat("telefon", "");
-      }
-
-      if (!sana) {
-        xatoKorsat("sana", "Safar boshlanish sanasini tanlang.");
-        togri = false;
-      } else {
-        xatoKorsat("sana", "");
-      }
-
-      if (izoh.length < 10) {
-        xatoKorsat("izoh", "Izoh kamida 10 ta belgidan iborat bo‘lishi kerak.");
-        togri = false;
-      } else {
-        xatoKorsat("izoh", "");
-      }
-
-      if (togri) {
-        muvaffaqiyatEl.textContent =
-          "Rahmat, " + ism + "! Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.";
-        muvaffaqiyatEl.classList.add("korinadi");
-        forma.reset();
-      } else {
-        muvaffaqiyatEl.classList.remove("korinadi");
-      }
-    });
-  }
-
-  sevimliHisoblagichniYangila();
-})();
+}

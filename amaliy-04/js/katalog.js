@@ -1,162 +1,101 @@
-// js/katalog.js — Statistika, DOM orqali chiqarish, qidiruv, filtr va saralash
-(function () {
-  const konteyner = document.querySelector("#turlar-konteyner");
-  if (!konteyner || typeof turlar === "undefined") {
-    return;
-  }
+// js/katalog.js — katalog sahifasi: chiqarish, qidiruv, filtr, saralash, statistika
 
-  const qidiruvInput = document.querySelector("#qidiruv");
-  const kategoriyaSelect = document.querySelector("#kategoriya-filtr");
-  const saralashSelect = document.querySelector("#saralash");
-  const topilganSoni = document.querySelector("#topilgan-soni");
+const konteyner = document.getElementById("kartalar");
+const qidiruv = document.getElementById("qidiruv");
+const shaharSelect = document.getElementById("shahar");
+const saralash = document.getElementById("saralash");
+const soni = document.getElementById("soni");
+const bosh = document.getElementById("bosh");
 
-  const jamiSoniEl = document.querySelector("#stat-jami");
-  const ortachaNarxEl = document.querySelector("#stat-ortacha");
-  const engQimmatEl = document.querySelector("#stat-eng-qimmat");
+/* ---------- Kartalarni massivdan yaratish ---------- */
+function chiqar(royxat) {
+  konteyner.innerHTML = ""; // eski kartalarni tozalaymiz (bu yerda foydalanuvchi matni yo'q)
 
-  function narxniFormatla(son) {
-    return son.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
-  }
+  royxat.forEach(m => {
+    const karta = document.createElement("article");
+    karta.className = "karta";
 
-  // A qism: reduce va find yordamida statistika hisoblash
-  function statistikaniChiqar() {
-    const jami = turlar.length;
-    const umumiyNarx = turlar.reduce((yigindi, tur) => yigindi + tur.narx, 0);
-    const ortachaNarx = Math.round(umumiyNarx / jami);
+    const rasm = document.createElement("img");
+    rasm.src = m.rasm;
+    rasm.alt = m.nomi;
 
-    const engKattaNarx = turlar.reduce((maks, tur) => (tur.narx > maks ? tur.narx : maks), 0);
-    const engQimmatTur = turlar.find((tur) => tur.narx === engKattaNarx);
+    const ichi = document.createElement("div");
+    ichi.className = "karta-ichi";
 
-    if (jamiSoniEl) jamiSoniEl.textContent = jami + " ta tur";
-    if (ortachaNarxEl) ortachaNarxEl.textContent = narxniFormatla(ortachaNarx);
-    if (engQimmatEl && engQimmatTur) {
-      engQimmatEl.textContent = engQimmatTur.nomi + " (" + narxniFormatla(engQimmatTur.narx) + ")";
-    }
-  }
+    const h3 = document.createElement("h3");
+    h3.textContent = m.nomi;
 
-  // Kategoriya selectini map yordamida to'ldirish
-  function kategoriyalarniToldir() {
-    const kategoriyaNomlari = {
-      tarixiy: "Tarixiy shaharlar",
-      tabiat: "Tabiat va tog‘lar",
-      ekspeditsiya: "Ekspeditsiya",
-      shahar: "Shahar turlari"
-    };
+    const p = document.createElement("p");
+    p.className = "kul";
+    p.textContent = m.shahar + " · " + m.asr + "-asr";
 
-    const barchaKategoriyalar = turlar.map((tur) => tur.kategoriya);
-    const noyobKategoriyalar = barchaKategoriyalar.filter(
-      (kat, indeks, massiv) => massiv.indexOf(kat) === indeks
-    );
-
-    noyobKategoriyalar.forEach((kat) => {
-      const option = document.createElement("option");
-      option.value = kat;
-      option.textContent = kategoriyaNomlari[kat] || kat;
-      kategoriyaSelect.append(option);
-    });
-  }
-
-  // B qism: kartalarni createElement va textContent bilan yaratish
-  function chiqar(royxat) {
-    konteyner.textContent = "";
-    topilganSoni.textContent = "Ko‘rsatilmoqda: " + royxat.length + " ta tur";
-
-    if (royxat.length === 0) {
-      const xabar = document.createElement("div");
-      xabar.className = "bosh-xabar";
-      xabar.textContent = "Hech narsa topilmadi";
-      konteyner.append(xabar);
-      return;
-    }
-
-    const sevimlilar = window.sevimlilarniOlish ? window.sevimlilarniOlish() : [];
-
-    royxat.forEach((tur) => {
-      const karta = document.createElement("article");
-      karta.className = "karta";
-      karta.dataset.id = String(tur.id);
-
-      const belgi = document.createElement("span");
-      belgi.className = tur.mavjud ? "belgi" : "belgi belgi-band";
-      belgi.textContent = tur.mavjud ? "Joy bor" : "Joy tugagan";
-
-      const rasm = document.createElement("img");
-      rasm.src = tur.rasm;
-      rasm.alt = tur.nomi + " rasmi";
-
-      const sarlavha = document.createElement("h3");
-      sarlavha.textContent = tur.nomi;
-
-      const davomiylik = document.createElement("p");
-      davomiylik.textContent = "Davomiyligi: " + tur.davomiylik;
-
-      const narx = document.createElement("p");
-      narx.className = "narx";
-      narx.textContent = narxniFormatla(tur.narx);
-
-      const teglarQuti = document.createElement("div");
-      teglarQuti.className = "teglar-qatori";
-      tur.teglar.forEach((tegMatn) => {
-        const span = document.createElement("span");
-        span.className = "teg";
-        span.textContent = "#" + tegMatn;
-        teglarQuti.append(span);
-      });
-
-      const amallar = document.createElement("div");
-      amallar.className = "karta-amallar";
-
-      const batafsilTugma = document.createElement("button");
-      batafsilTugma.type = "button";
-      batafsilTugma.className = "tugma batafsil-tugma";
-      batafsilTugma.textContent = "Batafsil";
-
-      const sevimliTugma = document.createElement("button");
-      sevimliTugma.type = "button";
-      const tanlangan = sevimlilar.includes(tur.id);
-      sevimliTugma.className = tanlangan
-        ? "tugma tugma-ikkinchi sevimli-tugma tugma-sevimli-faol"
-        : "tugma tugma-ikkinchi sevimli-tugma";
-      sevimliTugma.textContent = tanlangan ? "★ Sevimlida" : "☆ Sevimli";
-
-      amallar.append(batafsilTugma, sevimliTugma);
-      karta.append(belgi, rasm, sarlavha, davomiylik, narx, teglarQuti, amallar);
-      konteyner.append(karta);
-    });
-  }
-
-  // Qidiruv, filtr va saralashni birgalikda bajarish
-  function yangila() {
-    const qidiruvMatn = qidiruvInput.value.trim().toLowerCase();
-    const tanlanganKategoriya = kategoriyaSelect.value;
-    const saralashTuri = saralashSelect.value;
-
-    let natija = turlar.filter((tur) => {
-      const nomMos = tur.nomi.toLowerCase().includes(qidiruvMatn);
-      const kategoriyaMos = tanlanganKategoriya === "barchasi" || tur.kategoriya === tanlanganKategoriya;
-      return nomMos && kategoriyaMos;
+    const teglar = document.createElement("div");
+    m.teglar.forEach(t => {
+      const s = document.createElement("span");
+      s.className = "teg";
+      s.textContent = t;
+      teglar.append(s);
     });
 
-    // Asl massivni o'zgartirmaslik uchun nusxa ustida sort()
-    natija = [...natija];
-    if (saralashTuri === "narx-osish") {
-      natija.sort((a, b) => a.narx - b.narx);
-    } else if (saralashTuri === "narx-kamayish") {
-      natija.sort((a, b) => b.narx - a.narx);
-    } else if (saralashTuri === "nom-az") {
-      natija.sort((a, b) => a.nomi.localeCompare(b.nomi, "uz"));
-    }
+    const tugma = document.createElement("button");
+    tugma.className = "btn batafsil";
+    tugma.dataset.id = m.id;      // qaysi yodgorlik ekanini tugmaga yozib qo'yamiz
+    tugma.textContent = "Batafsil";
 
-    chiqar(natija);
-  }
+    ichi.append(h3, p, teglar, tugma);
+    karta.append(rasm, ichi);
+    konteyner.append(karta);
+  });
 
-  window.katalogniYangila = yangila;
+  soni.textContent = royxat.length;       // ko'rsatilayotganlar soni
+  bosh.hidden = royxat.length !== 0;      // hech narsa bo'lmasa xabar chiqadi
+}
 
-  qidiruvInput.addEventListener("input", yangila);
-  kategoriyaSelect.addEventListener("change", yangila);
-  saralashSelect.addEventListener("change", yangila);
+/* ---------- Qidiruv + filtr + saralash birgalikda ---------- */
+function yangila() {
+  const matn = qidiruv.value.trim().toLowerCase();
+  const shahar = shaharSelect.value;
 
-  statistikaniChiqar();
-  kategoriyalarniToldir();
-  yangila();
-})();
+  // filter yangi massiv qaytaradi, asl yodgorliklar massivi o'zgarmaydi
+  const royxat = yodgorliklar.filter(m => {
+    const nomiMos = m.nomi.toLowerCase().includes(matn);
+    const shaharMos = shahar === "hammasi" || m.shahar === shahar;
+    return nomiMos && shaharMos;
+  });
+
+  const tur = saralash.value;
+  if (tur === "asr-osish") royxat.sort((a, b) => a.asr - b.asr);
+  if (tur === "asr-kamayish") royxat.sort((a, b) => b.asr - a.asr);
+  if (tur === "nom") royxat.sort((a, b) => a.nomi.localeCompare(b.nomi));
+
+  chiqar(royxat);
+}
+
+/* ---------- Select ichidagi shaharlar massivdan olinadi ---------- */
+// map: har bir obyektdan faqat shahar nomini oladi; Set takrorlarni olib tashlaydi
+const shaharlar = [...new Set(yodgorliklar.map(m => m.shahar))];
+shaharlar.forEach(sh => shaharSelect.add(new Option(sh, sh)));
+
+/* ---------- Statistika (reduce bilan) ---------- */
+const yigindi = yodgorliklar.reduce((s, m) => s + m.asr, 0); // 0 — boshlang'ich qiymat
+const ortacha = yigindi / yodgorliklar.length;
+const eng = yodgorliklar.reduce((a, m) => (m.asr < a.asr ? m : a)); // eng qadimiysi
+
+document.getElementById("st-jami").textContent = yodgorliklar.length;
+document.getElementById("st-ortacha").textContent = ortacha.toFixed(1) + "-asr";
+document.getElementById("st-qadim").textContent = eng.nomi;
+
+/* ---------- Hodisalar ---------- */
+qidiruv.addEventListener("input", yangila);       // har harf yozilganda
+shaharSelect.addEventListener("change", yangila); // tanlov o'zgarganda
+saralash.addEventListener("change", yangila);
+
+// Event delegation: bitta tinglovchi ota konteynerda, har bir kartada emas
+konteyner.addEventListener("click", e => {
+  const tugma = e.target.closest(".batafsil"); // bosilgan joydan yuqoriga tugmani qidiradi
+  if (!tugma) return;                          // boshqa joy bosilgan bo'lsa, hech narsa qilmaymiz
+  const m = yodgorliklar.find(x => x.id === Number(tugma.dataset.id)); // find: id bo'yicha bittasini topadi
+  modalOchish(m);
+});
+
+yangila(); // sahifa ochilganda hammasini chiqaramiz
