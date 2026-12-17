@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ob-havo — Silk Road Wonders</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html">✦ Silk Road Wonders</a>
+  <nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="katalog.html">Katalog</a>
+    <a href="api-sahifa.html">Ob-havo</a>
+    <a href="aloqa.html">Aloqa</a>
+  </nav>
+  <button id="tungi" class="tungi-btn" aria-label="Tungi rejim">🌙</button>
+</header>
+<main class="sahifa">
+  <h1>Sayohat oldidan ob-havo</h1>
+  <p class="kul">Shahar nomini inglizcha yozing (masalan: Samarkand, Bukhara, Khiva). Ma'lumot Open-Meteo API'dan olinadi.</p>
+  <form id="ob-forma" class="panel">
+    <input id="shahar-nomi" placeholder="Masalan: Samarkand">
+    <button id="tugma" class="btn" type="submit">Qidirish</button>
+  </form>
+  <p id="holat" class="holat"></p>
+  <div id="natija"></div>
+</main>
+<footer class="footer">© 2026 Silk Road Wonders. Talabalik loyihasi.</footer>
+<script src="js/ui.js"></script>
+<script src="js/tashqi-api.js"></script>
+</body>
+</html>

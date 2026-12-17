@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog — Silk Road Wonders</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html">✦ Silk Road Wonders</a>
+  <nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="katalog.html">Katalog</a>
+    <a href="api-sahifa.html">Ob-havo</a>
+    <a href="aloqa.html">Aloqa</a>
+  </nav>
+  <button id="tungi" class="tungi-btn" aria-label="Tungi rejim">🌙</button>
+</header>
+<main class="sahifa">
+  <h1>Yodgorliklar katalogi</h1>
+
+  <div class="statistika">
+    <div><b id="st-jami">0</b><span>Jami yodgorliklar</span></div>
+    <div><b id="st-ortacha">0</b><span>O'rtacha qurilgan asr</span></div>
+    <div><b id="st-qadim">—</b><span>Eng qadimiy yodgorlik</span></div>
+  </div>
+
+  <form id="qosh-forma" class="panel qosh">
+    <h2>Yangi yodgorlik qo'shish</h2>
+    <input name="nomi" placeholder="Nomi">
+    <select name="shahar">
+      <option value="Samarqand">Samarqand</option>
+      <option value="Buxoro">Buxoro</option>
+      <option value="Xiva">Xiva</option>
+    </select>
+    <input name="asr" type="number" placeholder="Qurilgan asr (masalan 15)">
+    <input name="teglar" placeholder="Teglar (vergul bilan)">
+    <input name="tavsif" placeholder="Tavsif">
+    <label><input type="checkbox" name="maqbara"> Maqbara</label>
+    <button class="btn" type="submit">Qo'shish</button>
+  </form>
+
+  <p id="holat" class="holat"></p>
+
+  <div class="panel">
+    <input id="qidiruv" type="search" placeholder="Nomi bo'yicha qidirish...">
+    <select id="shahar"><option value="hammasi">Barcha shaharlar</option></select>
+    <select id="saralash">
+      <option value="">Saralash</option>
+      <option value="asr-osish">Asr: qadimiydan</option>
+      <option value="asr-kamayish">Asr: yangisidan</option>
+      <option value="nom">Nomi (alifbo)</option>
+    </select>
+  </div>
+
+  <p>Ko'rsatilmoqda: <b id="soni">0</b> ta</p>
+  <p id="bosh" class="bosh" hidden>Hech narsa topilmadi</p>
+  <div id="kartalar" class="kartalar"></div>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-ichi">
+    <button id="yopish" class="yopish" aria-label="Yopish">×</button>
+    <img id="m-rasm" src="" alt="">
+    <h2 id="m-nomi"></h2>
+    <p id="m-shahar" class="kul"></p>
+    <p id="m-tavsif"></p>
+    <p id="m-teglar" class="kul"></p>
+  </div>
+</div>
+<footer class="footer">© 2026 Silk Road Wonders. Talabalik loyihasi.</footer>
+<script src="js/ui.js"></script>
+<script src="js/katalog.js"></script>
+</body>
+</html>

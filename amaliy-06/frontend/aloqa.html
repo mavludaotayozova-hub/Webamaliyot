@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloqa — Silk Road Wonders</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html">✦ Silk Road Wonders</a>
+  <nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="katalog.html">Katalog</a>
+    <a href="api-sahifa.html">Ob-havo</a>
+    <a href="aloqa.html">Aloqa</a>
+  </nav>
+  <button id="tungi" class="tungi-btn" aria-label="Tungi rejim">🌙</button>
+</header>
+<main class="sahifa">
+  <h1>Biz bilan aloqa</h1>
+  <form id="aloqa-forma" class="forma" novalidate>
+    <div class="maydon"><label for="ism">Ism</label>
+      <input id="ism" name="ism" type="text"><p class="xato" id="ism-xato"></p></div>
+    <div class="maydon"><label for="email">Email</label>
+      <input id="email" name="email" type="text"><p class="xato" id="email-xato"></p></div>
+    <div class="maydon"><label for="telefon">Telefon</label>
+      <input id="telefon" name="telefon" type="text" placeholder="+998901234567"><p class="xato" id="telefon-xato"></p></div>
+    <div class="maydon"><label for="xabar">Xabar</label>
+      <textarea id="xabar" name="xabar" rows="4"></textarea><p class="xato" id="xabar-xato"></p></div>
+    <button class="btn" type="submit">Yuborish</button>
+    <p id="muvaffaqiyat" class="muvaffaqiyat" hidden>Xabaringiz yuborildi. Rahmat!</p>
+  </form>
+</main>
+<footer class="footer">© 2026 Silk Road Wonders. Talabalik loyihasi.</footer>
+<script src="js/ui.js"></script>
+</body>
+</html>
